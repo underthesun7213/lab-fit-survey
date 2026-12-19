@@ -1,0 +1,20 @@
+# 후보 연구실 논문 PDF (my-work/ 의 내 논문은 커밋한다)
+*.pdf
+!my-work/**/*.pdf
+
+# 내려받은 데이터셋
+data/
+datasets/
+labs/*/repro/data/
+*.csv.gz
+*.tar.gz
+*.zip
+*.npz
+*.pt
+*.edgelist
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
