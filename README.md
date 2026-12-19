@@ -82,7 +82,7 @@ During the first run a second Claude session was given the same task in this fol
 
 - **Toriumi.** `papers.md` and two notes come from this session. Two further notes on different papers (`lavi-localized-attack.md`, `ragebait-japanese-x.md`) come from the other session. They are committed and listed at the end of `papers.md`, but this session did not check them against the papers.
 - **Shudo.** `notes/clustering-missing-nodes.md` is the other session's note; this session's note on the same paper was deleted by the other session before it was committed. `repro/PLAN.md` is this session's plan with edits from the other session.
-- **Onizuka.** Both sessions read the same two papers. This session's notes are committed. The other session's two notes (`beyond-realworld-benchmarks.md`, `lcc-heterophily.md`) are in the working folder but not committed.
+- **Onizuka.** Both sessions read the same two papers. This session's notes are committed. The other session's two notes on the same papers (`beyond-realworld-benchmarks.md`, `lcc-heterophily.md`) were never committed and were later deleted by the session that wrote them, so each paper has one note.
 - **Yanagisawa.** `papers.md`, two notes, and `repro/PLAN.md` come from the other session. The 2025 note comes from this session, so there are three notes.
 - **Nagata.** `papers.md`, the suit-pattern note, and most of `repro/PLAN.md` come from the other session. The protective-film note comes from this session; the other session's note on that paper was overwritten.
 
