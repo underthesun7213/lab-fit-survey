@@ -1,0 +1,107 @@
+# lab-fit-survey
+
+## Purpose
+
+I am choosing a research lab for a master's program in Japan. So far I have been choosing by the impression that each lab's keywords give me. This repository replaces that with a comparison based on evidence: I read papers from five candidate labs, reproduce some of them, and check two things for each lab.
+
+1. Do the lab's topics and direction fit me?
+2. Can I find a research topic of my own inside that lab's line of work?
+
+What I want to do is develop and validate methods for network science or for fields that combine the humanities and social sciences with computing, or work on big-data engineering more broadly. I am wary of research that repeats existing methods without checking robustness, so every reading note looks at how a paper validates its claims, not only at what it claims.
+
+## Candidate labs
+
+| Folder | Lab | Area |
+|---|---|---|
+| `labs/toriumi` | Fujio Toriumi, University of Tokyo | Computational social science |
+| `labs/shudo` | Kazuyuki Shudo, Kyoto University | Network measurement and estimation |
+| `labs/onizuka` | Makoto Onizuka, Osaka University | Graph learning and databases |
+| `labs/yanagisawa` | Hideyoshi Yanagisawa, University of Tokyo | Mathematical models of emotion (kansei) |
+| `labs/nagata` | Noriko Nagata, Kwansei Gakuin University | Applied kansei engineering |
+
+## Layout
+
+```
+README.md        this file (English)
+DECISIONS.md     what was decided without asking, and why (Korean)
+COMPARISON.md    comparison tables on the five criteria (Korean)
+my-work/         my own first-author paper, used only to understand my working style
+labs/<lab>/
+  papers.md      three candidate papers, two chosen to read, one alternative
+  notes/         one reading note per paper read
+  repro/PLAN.md  reproduction plan for one paper (no code yet)
+  topics.md      empty; I fill in research topic ideas myself
+```
+
+Notes and all documents other than this README are written in Korean.
+
+Each reading note is organized around five questions:
+
+1. What counts as a contribution in this paper?
+2. How is the experiment section built: a benchmark table, or a design that shows when the method breaks?
+3. What work does reproducing it actually take?
+4. What skills are left in my hands after reproducing it?
+5. What limitations or open problems remain? What the paper states and what I noticed while reading are kept apart.
+
+## What has been done (first run, 2026-12-19)
+
+- My own paper is in `my-work/`, with a short memo on how its methods section selects, combines, and validates methods.
+- For each of the five labs: three candidate papers were found on the web and recorded in `papers.md`, two were read in full and written up in `notes/`, one was chosen for reproduction and planned in `repro/PLAN.md`, and `topics.md` was created empty.
+- `COMPARISON.md` holds a first draft of the comparison across the ten papers that were read.
+- No reproduction code has been written or run. Nothing in this repository is a reproduced result yet.
+
+Papers read and reproduction targets:
+
+| Lab | Read | Reproduction target |
+|---|---|---|
+| Toriumi | Repost-network analysis of vaccine-shedding misinformation (accepted at WI-IAT 2026); attention-economy co-evolution model (arXiv preprint, 2026) | Attention-economy model: part A reproduces the paper's figures, part B is an implementation of a finite-population simulation |
+| Shudo | Social Graph Restoration (ICDE 2022); measurement error of clustering coefficients under missing nodes (Scientific Reports 2021) | Clustering-coefficient measurement error |
+| Onizuka | Beyond Real-world Benchmark Datasets (NeurIPS 2022 D&B); higher-order class label connectivity for heterophilous graphs (ECML PKDD 2025) | Beyond Real-world Benchmark Datasets, one section only |
+| Yanagisawa | Free-Energy Model of Emotion Potential (Front. Comput. Neurosci. 2021); How predictability affects habituation to novelty (PLOS ONE 2021) | PLOS ONE 2021: model implementation plus re-analysis of the published spreadsheet |
+| Nagata | Kansei evaluation model of smartphone protective films (Trans. Japan Society of Kansei Engineering 2023); impression estimation of suit patterns (IW-FCV 2023) | Protective-film paper, as an implementation on synthetic data, not a reproduction, because the rating data are not public |
+
+## What could not be confirmed
+
+Across all labs:
+
+- DBLP blocked automated access, and Google Scholar was not checked. Paper lists come from lab or personal publication pages, arXiv, and publisher pages.
+- Figures were read only through captions and the surrounding text. Curves and values that appear only in figures were not checked.
+- Every time estimate in a `PLAN.md` is a guess. Nothing was timed.
+
+Per lab:
+
+- **Toriumi.** No official lab publication list was found, so candidates were taken only from arXiv listings for 2021–2026. Journal and domestic-conference papers that are not on arXiv were never considered. The WI-IAT 2026 proceedings entry and DOI for the first paper were not confirmed. The second paper is a preprint with no confirmed peer-reviewed venue. Neither paper gives a code or data URL.
+- **Shudo.** The year of the move from Tokyo Institute of Technology to Kyoto University was not found; both papers read list Tokyo Institute of Technology. The Dropbox material that the papers point to responds, but its contents were not opened. For the ICDE paper, the claim that baselines and evaluation code are missing from the GitHub repository is inferred from file names.
+- **Onizuka.** No international paper on GraphRAG with Prof. Onizuka as an author was found. For GNN-to-MLP distillation only a two-to-three-page student abstract was found. Whether the pre-generated graphs are still downloadable, and how the code handles seeds and best parameters, was not checked.
+- **Yanagisawa.** Equations 7–9 of the PLOS ONE paper could not be recovered exactly from the extracted text. Some equations in the Frontiers 2021 note were restored by hand and need to be compared with the original PDF. The contents of the OSF repository cited by the 2025 paper were not seen.
+- **Nagata.** Table and figure values of the protective-film paper (path coefficients, factor loadings) could not be extracted. No DOI was found for the IW-FCV paper. Only the first part of the lab's long publication list was read.
+
+## Two sessions wrote to this folder at the same time
+
+During the first run a second Claude session was given the same task in this folder, and the two overwrote each other's files under `labs/`. The other session stopped writing once this was noticed. What that left behind:
+
+- **Toriumi.** `papers.md` and two notes come from this session. Two further notes on different papers (`lavi-localized-attack.md`, `ragebait-japanese-x.md`) come from the other session. They are committed and listed at the end of `papers.md`, but this session did not check them against the papers.
+- **Shudo.** `notes/clustering-missing-nodes.md` is the other session's note; this session's note on the same paper was deleted by the other session before it was committed. `repro/PLAN.md` is this session's plan with edits from the other session.
+- **Onizuka.** Both sessions read the same two papers. This session's notes are committed. The other session's two notes (`beyond-realworld-benchmarks.md`, `lcc-heterophily.md`) are in the working folder but not committed.
+- **Yanagisawa.** `papers.md`, two notes, and `repro/PLAN.md` come from the other session. The 2025 note comes from this session, so there are three notes.
+- **Nagata.** `papers.md`, the suit-pattern note, and most of `repro/PLAN.md` come from the other session. The protective-film note comes from this session; the other session's note on that paper was overwritten.
+
+## Review order
+
+1. `DECISIONS.md`: check whether any decision should be overturned, starting with the section on the two sessions.
+2. `COMPARISON.md`: get the overall picture across the five criteria.
+3. For each lab, `papers.md` first (is the choice of two papers right?), then the two notes, then `repro/PLAN.md`. Suggested order by how much is unresolved: Toriumi, Yanagisawa, Nagata, Onizuka, Shudo.
+4. Write `>> 진행` at the end of each `repro/PLAN.md` that should be run.
+5. Write research topic ideas in each `topics.md`.
+
+## Review workflow
+
+Leave review comments as lines that start with `>> ` in any file, on GitHub or locally, then say "리뷰 반영해". Each `>> ` line is handled and answered on the line below with `<< `. Reproduction code is written and run only for labs whose `repro/PLAN.md` contains `>> 진행`.
+
+## Rules for this repository
+
+- Only verified papers are recorded. Anything not found is marked as not found.
+- A note based on the abstract alone says so at the top.
+- Reproductions fix seeds, run several seeds, and report the spread. A result is called reproduced only when the numbers were obtained here.
+- Only public datasets are used. Where the experimental data are not public, the model is implemented and simulated, and the work is labeled an implementation, not a reproduction.
+- PDFs of candidate-lab papers and downloaded datasets are not committed.

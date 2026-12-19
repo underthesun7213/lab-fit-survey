@@ -40,3 +40,12 @@
 - Temporal Shifts and Causal Interactions of Emotions in Social and Mass Media: A Case Study of the "Reiwa Rice Riot" in Japan (Murata, Chujyo, Toriumi; Scientific Reports, DOI 10.1038/s41598-026-60953-5; arXiv:2602.14091) — 초록만 확인.
 - From Detection to Characterization: A Large-Scale Study of Ragebait on Japanese X (Qi 외; WI-IAT 2026 채택; arXiv:2609.02262) — 초록만 확인.
 - Informational Health — Toward the Reduction of Risks in the Information Space (Toriumi, Yamamoto; arXiv:2407.14634, 2024) — 8쪽짜리 개념 제안 논문(arXiv 코멘트 기준). 실험 절이 없을 것으로 보여 읽기 노트의 다섯 기준에 맞지 않아 제외. 본문은 읽지 않았다.
+
+## 읽을 2편 밖의 추가 노트 (동시에 돌던 다른 세션이 작성)
+
+같은 과제를 받은 다른 세션이 이 연구실에서 다른 2편을 골라 전문을 읽고 노트를 남겼다. 지우지 않고 그대로 두었다. 이 세션에서는 두 노트의 내용을 원문과 대조하지 않았다.
+
+- `notes/lavi-localized-attack.md` — Impact of seed node position on network robustness under localized attacks (PLoS One 2026, arXiv:2602.06436). 노트 기준으로 코드가 공개돼 있다(Zenodo doi:10.5281/zenodo.21884803).
+- `notes/ragebait-japanese-x.md` — From Detection to Characterization: A Large-Scale Study of Ragebait on Japanese X (WI-IAT 2026 채택, arXiv:2609.02262).
+
+위 "후보에 넣지 않은 것"에서 두 논문을 "초록만 확인"이라고 적은 것은 이 세션의 조사 기준이다.
