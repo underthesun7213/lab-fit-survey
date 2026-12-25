@@ -37,3 +37,42 @@ arXiv·NeurIPS proceedings·GitHub에서 전문과 코드 공개 여부를 확�
 - **GNN→MLP 증류**: 연구실 테마 페이지에 "NAAM: Node-Aware Attention Mechanism for Distilling GNNs-to-MLP (Student Abstract)" (Itsuki Nakayama, Makoto Onizuka, AAAI 2025, pp. 29433–29435)가 있다. 2~3쪽짜리 Student Abstract라 읽기 노트 대상에서 뺐다. 검색 결과에 같은 저자의 저널 논문(KACE)이 보였으나 서지를 직접 확인하지 못했다.
 - **그래프 DB 쿼리 최적화**: 공식 업적 페이지에 "Language-aware Indexing for Conjunctive Path Queries" (Yuya Sasaki, George Fletcher, Makoto Onizuka, ICDE 2022)가 있다. 전문 공개 여부는 확인하지 않았다.
 - 같은 그래프 학습 축의 다른 논문(공식 페이지에서 서지만 확인): "GNN Transformation Framework for Improving Efficiency and Scalability" (ECML PKDD 2022), "GenCAT" (Information Systems 115, 2023), "Adaptive Node Embedding Propagation for Semi-supervised Classification" (ECML PKDD 2021).
+
+## 2026-12-25 재검색 — GraphRAG와 최근 방향
+
+1차 조사에서 못 찾은 GraphRAG 논문과 2024–2026년 논문 목록을 다시 찾았다. 아래는 서지·초록·연구실 페이지만 확인한 것이고, 여기 적은 논문의 본문은 읽지 않았다. 읽을 2편과 재현 대상은 바꾸지 않았다.
+
+- 접근한 출처: 연구실 업적 페이지 https://www-bigdata.ist.osaka-u.ac.jp/ja/publications/ 와 연구 주제 페이지(/ja/research/, /research/1/~/3/), 멤버 페이지, OpenAlex API, arXiv API, Semantic Scholar API, Crossref API.
+- 접근하지 못한 출처: DBLP(봇 확인 페이지), researchmap API(403), DEIM 2025 발표 페이지(403), Google Scholar(시도하지 않음).
+
+### GraphRAG
+
+- 찾음: Automated Enrichment Analysis with GraphRAG: Efficient Multi-Database ORA Extraction and Biological Interpretation — Guangcan Li, Shuyuan Zheng, Jiayao Liu, Shigeto Seno, Makoto Onizuka(마지막 저자); arXiv:2610.30710 (2026-10-22); arXiv 코멘트에 IEEE BIBM 2026 채택이라고 적혀 있다; https://arxiv.org/abs/2610.30710 ; 코드 https://github.com/ggnb367/GBOR-RAG (라이선스 표기 없음). 7쪽. 초록 기준으로, 여러 유전자 집합 DB를 지식 그래프로 묶고 그래프에서 근거 서브그래프를 찾아 LLM이 생물학적 해석을 쓰게 하는 생물정보학 응용이다. arXiv 메타데이터(제목·저자·코멘트)는 직접 확인했다.
+- 1차 조사에서 못 찾은 이유: 연구실 업적 페이지에 실려 있지 않다.
+- 확인하지 못한 것: BIBM 2026 프로시딩 수록 여부(DOI, 쪽수), 저장소 데이터의 실제 내용.
+- 연구실 사이트의 연구 주제 페이지에는 GraphRAG·RAG라는 말이 없다. 사이트 전체에서 "GraphRAG"는 멤버 페이지의 인턴 자기소개 한 곳에만 나온다.
+- 오니즈카 교수가 저자인 다른 GraphRAG·RAG 논문은 찾지 못했다. GraphCompliance(arXiv:2510.26309)는 arXiv 코멘트에 교수가 v1에 기여했다고 적혀 있으나 현재 저자 목록에는 없다.
+
+### GNN→MLP 증류
+
+- 여전히 AAAI 2025 Student Abstract(NAAM, pp. 29433–29435, 3쪽) 한 편뿐이다. 풀 페이퍼는 OpenAlex, arXiv, Crossref에서 찾지 못했다.
+
+### 2024–2026년 오니즈카 교수 저자 논문의 분포
+
+- 확인된 30편을 제목·게재지만 보고 나누면 LLM·에이전트 13편, DB 시스템·데이터 관리 12편, GNN 2편, 프라이버시·연합학습·생성모델 3편이다. DBLP를 보지 못해 워크숍·데모 논문은 빠졌을 수 있다.
+- LLM 계열은 대부분 다른 교원(肖川, 鄭舒元)이 마지막·교신 위치이고 오니즈카 교수는 중간 저자다. 교수가 마지막 저자인 것은 GNN 2편, DOLAP 워크숍 2편, 위 GraphRAG 논문, Flow-Join++ 등이다.
+- 연구실 사이트의 현재 연구 주제는 グラフ深層学習, グラフデータベース管理システム, 大規模言語モデル最適化, スマート・エージェント, 検証可能なデータエコシステム, 分散クエリ処理最適化, データ統合システム이다.
+- 그래프 심층학습 페이지에 과연비 기반연구(A) 25H01117 "大規模グラフを対象とした深層学習と検索の高性能化に関する研究"(2025-04~2030-03)이 적혀 있다.
+
+### 1차 선정과 비교해 보이는 것
+
+- 후보 3편이 모두 그래프 쪽이라, 2024–2026년 논문의 다수(LLM·에이전트, DB 시스템)는 후보에 없다.
+- 읽은 2편 중 ECML PKDD 2025 논문은 2024–2026년 오니즈카 교수 저자 논문 가운데 국제학회 풀 페이퍼 GNN으로는 유일하다. NeurIPS 2022 논문은 1저자가 졸업했다.
+- 대안인 GuP(SIGMOD 2023)의 주제 서브그래프 매칭은 연구실 사이트가 "過去の研究テーマ"로 분류하고 있다.
+
+### 1차 검토에서 빠진 최근 논문
+
+- 위 GraphRAG 논문(arXiv:2610.30710).
+- Adaptive Layer Selection for Layer-Wise Token Pruning in LLM Inference — ACL 2026 Findings, pp. 967–986; 코드 https://github.com/TANIGUCHIREI/ASL — 연구 주제 "大規模言語モデル最適化"에 해당하고 1저자가 연구실 학생이다. 같은 주제의 일본어 저널판(日本データベース学会和文論文誌 Vol. 24-J, 2026)이 있다.
+- Large Language Models as Urban Residents (LLMob) — NeurIPS 2024; 코드 https://github.com/Wangjw6/LLMob — 연구 주제 "スマート・エージェント" 페이지의 관련 논문.
+- Ultraverse: An Efficient What-if Analysis Framework… — PACMMOD 3(1), 2025 — 최근 DB 시스템 논문. 코드 공개 여부는 확인하지 않았다.
