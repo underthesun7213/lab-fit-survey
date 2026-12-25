@@ -40,14 +40,20 @@
 
 ## 3. 재현하려면 실제로 손이 가는 작업
 
-- **데이터**: 7개 모두 공개 벤치마크이고 PyG 분할을 쓴다고 한다. 저장소에 `datasets/` 폴더가 있고 데이터셋 이름은 `cornell, texas, wisconsin, squirrel, chameleon, directed-roman-empire, directed-amazon-ratings`.
-- **코드**: 공개. `main.py`, `createLCE.py`, `model.py`, `utils/`, `requirements.txt`. README에 표 6의 최적값을 그대로 넣은 실행 예(`--model h2gcn+lcc`, `--temperature 0.2` 등)가 있고 `--seed` 옵션이 있다. 지원 모델: gcn, gat, h2gcn, linkx, glognn, lcc, 세 가지 +lcc.
+- (2026-12-25 갱신: 저장소의 `main.py`, `createLCE.py`, `requirements.txt`, `utils/arguments.py`, `datasets/directed_heterophilous_graphs.py`를 열어 보고 이 절의 "확인하지 못했다" 항목을 고쳤다. `model.py`와 `datasets/data_loading.py`는 일부만 봤다. 머리말의 "코드 파일은 열어 보지 않았다"는 1차 작성 시점 기준이다. 코드를 실행하지는 않았다.)
+- **데이터**: 7개 모두 공개 벤치마크이고 PyG 분할을 쓴다고 한다. 저장소의 `datasets/` 폴더에는 데이터가 아니라 로더 코드가 있다. WebKB 3종과 Chameleon·Squirrel은 PyG의 `WebKB`, `WikipediaNetwork` 클래스로, Roman-Empire·Amazon-Ratings는 구글 드라이브 주소에서 `gdown`으로 받는다. 데이터셋 이름은 `cornell, texas, wisconsin, squirrel, chameleon, directed-roman-empire, directed-amazon-ratings`.
+- **코드**: 공개. `main.py`, `createLCE.py`, `model.py`, `utils/`, `requirements.txt`. README에 표 6의 최적값을 그대로 넣은 실행 예(`--model h2gcn+lcc`, `--temperature 0.2` 등)가 있고 `--seed` 옵션이 있다(기본값 100, 실행 시작 때 한 번 고정). 지원 모델: gcn, gat, h2gcn, linkx, glognn, lcc, 세 가지 +lcc. 표 5의 MLP 단독은 선택지에 없다.
 - **이미 제공되는 것**: 데이터셋별 최적 walk 파라미터와 온도(표 6). LCC 단독과 MLP는 구조가 단순해(2층 MLP 임베딩 + MLP 분류기) 코드 없이도 본문 4절과 Algorithm 1만으로 구현 가능한 수준으로 기술돼 있다.
+- **코드에서 확인한 것**
+  - `requirements.txt`에 버전 고정이 없다(torch, torch-geometric, torch-scatter, torch-sparse, torch-cluster 등 패키지 이름만 있음). `model.py`가 가져오는 `tqdm`은 목록에 없다.
+  - 베이스라인과 LCC 분류기의 하이퍼파라미터는 `main.py`에 고정값으로 박혀 있다: 은닉 32, 2층, lr 0.01, weight decay 5e-4, 최대 1000 epoch, 검증 손실 기준 patience 30. 베이스라인을 튜닝하는 코드는 없다. GCN·GAT·H2GCN·GloGNN은 무방향으로 바꾼 엣지를, LINKX는 방향 엣지를 받는다.
+  - label context embedding 학습은 300 epoch, Adam lr 0.01, 배치 2048, 음성 표본 2개다. forward·backward walk는 `torch_cluster`의 `random_walk`(p=100, q=0.01)로 뽑는다.
+  - 5개 분할은 데이터에 딸린 분할 마스크의 0~4번 열이다. 표준편차는 `np.std`(ddof=0)다.
+  - 임베딩 손실은 테스트 노드의 라벨만 가린다. 검증 노드의 라벨은 문맥으로 쓰인다. 본문 4.2절의 "학습 세트에 없으면 null"과 다르다.
 - **직접 해야 하는 것**
-  - 환경 구성: `requirements.txt` 내용(버전)은 확인하지 못했다.
-  - 베이스라인 GNN(H2GCN, LINKX, GloGNN)의 하이퍼파라미터가 논문에 없어, 저장소 기본값이 논문 설정과 같은지 코드에서 확인해야 한다.
-  - label context embedding 학습의 epoch 수 T, 학습률 등은 본문에 값이 없다(Algorithm 1에 기호만 있음). 코드에서 찾아야 한다.
-  - 표 3 수치와 맞추려면 5개 분할이 PyG의 어떤 분할 인덱스인지 확인해야 한다.
+  - 환경 구성: 버전이 고정돼 있지 않아 torch와 PyG 확장 패키지의 조합을 스스로 맞춰야 한다. sibling·guardian walk 함수에 `@torch.compile`이 붙어 있어 환경에 따라 꺼야 할 수 있다(동작 여부는 실행해 보지 않아 모른다).
+  - 표 5의 MLP를 다시 얻으려면 MLP 단독 실행 경로를 보태야 한다.
+  - 코드의 고정값이 논문 실험에 쓰인 설정과 같은지는 저장소만으로 알 수 없다.
 - **계산 자원**: 논문에 실험 환경(GPU 등) 기재가 없다. Cornell/Texas/Wisconsin은 노드 200개 안팎이라 CPU로 충분할 규모다. Roman-Empire, Amazon-Ratings(2만 노드대)와 Squirrel(엣지 21만)에서 GloGNN·H2GCN이 노트북 CPU로 얼마나 걸리는지는 확인하지 못했다.
 
 ## 4. 재현하고 나면 손에 남는 기술
@@ -74,7 +80,7 @@
 - 표 5에서 LCC가 MLP보다 나은 폭이 WebKB 3종에서는 +0.54~+1.62로 표준편차(3~6)보다 작다. 10%p 이상의 이득은 Chameleon, Squirrel, Roman-Empire, Amazon-Ratings에서 나온다.
 - "SOTA를 넘는다"는 주장의 비교 대상은 H2GCN(2020), LINKX(2021), GloGNN(2022)이다. 관련 연구 절에서 최근 방법으로 소개한 ACM, CAGNN, LG-GNN과 방향 그래프용 방법([12])은 표에 없다.
 - Roman-Empire에서 LINKX+LCC의 +28.76, GloGNN+LCC의 +22.32는 LCC 단독(81.05)이 해당 GNN(52.35, 58.24)보다 훨씬 높아서 생긴 값이고, 결합 결과(81.11, 80.56)는 LCC 단독과 거의 같다(표 3). 이 경우 Δ는 결합의 효과가 아니라 LCC 단독의 효과다.
-- 학습 라벨이 48~50%인 설정에서만 평가했다. label walk는 학습 라벨이 있는 노드만 문맥으로 쓰므로(4.1절), 라벨 비율이 낮을 때 임베딩이 얼마나 유지되는지는 알 수 없다.
+- 학습 라벨이 48~50%인 설정에서만 평가했다. label walk는 본문 서술로는 학습 라벨이 있는 노드만 문맥으로 쓰므로(4.1절. 공개 코드는 검증 노드 라벨도 문맥으로 쓴다 — 3절 참조), 라벨 비율이 낮을 때 임베딩이 얼마나 유지되는지는 알 수 없다.
 - 검증 세트가 세 군데에 쓰인다: walk 하이퍼파라미터 선택, 결합 가중치 계산(식 8~9), 온도 선택. 표 4의 가중치는 온도에 따라 0.5 근처부터 0.9 이상까지 달라지는데, 온도 탐색 격자가 19개로 촘촘하다. 결합의 이득 중 온도 튜닝의 몫이 얼마인지는 분리돼 있지 않다.
 - 베이스라인 GNN이 방향 그래프를 그대로 입력받았는지 무방향으로 바꿔 받았는지, 그리고 베이스라인을 어떻게 튜닝했는지가 본문에 없다.
 - Chameleon·Squirrel은 원본 크기(2,277 / 5,201 노드)를 쓴다. 데이터 출처로 인용한 [15](Platonov et al., 2023)가 이 두 데이터셋의 문제를 지적한 논문으로 알려져 있으나, 이 논문은 그 점을 언급하지 않는다. ([15]의 내용은 이번 조사에서 원문으로 확인하지 않았다.)
