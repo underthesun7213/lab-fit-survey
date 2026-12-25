@@ -1,10 +1,11 @@
 # Impact of seed node position on network robustness under localized attacks
 
 > 열람 범위: 본문 전체 읽음 (arXiv 2602.06436v2 HTML판, 2026-09-23. 그림은 캡션만 확인했고 PLoS One 게재본과의 차이는 대조하지 않음)
+> 원문 대조: 2026-12-25, arXiv PDF 본문과 대조함. 고친 곳 0건. 확인 못한 것 1건: GitHub 저장소 이름과 MIT 라이선스(PDF에는 Zenodo DOI만 있어 "(원문에서 확인하지 못함)" 표시). PLoS One 권·호·e번호는 PDF 본문에는 없고 arXiv 초록 페이지의 journal-ref에서 확인함.
 
 - 저자: Masaki Chujyo, Shu Liu, Fujio Toriumi (도쿄대 시스템창성학)
 - 게재: PLoS One 21(9): e0358769 (2026) / arXiv https://arxiv.org/abs/2602.06436
-- 코드: https://doi.org/10.5281/zenodo.21884803 (GitHub `MChujyo/LAVI`, MIT)
+- 코드: https://doi.org/10.5281/zenodo.21884803 (GitHub `MChujyo/LAVI`, MIT (원문에서 확인하지 못함))
 
 ## 요약
 

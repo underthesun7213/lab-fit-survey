@@ -1,9 +1,10 @@
 # Measurement error of network clustering coefficients under randomly missing nodes
 
 > 열람 범위: 본문 전체 읽음 (Scientific Reports 오픈액세스 HTML판. Introduction, Methods, Results, Discussion, Data Availability. 표 1·2의 수치는 PMC 사본에서 확인했다. 그림 2~8은 캡션과 본문 설명만 확인했고 그림 자체는 보지 못했다. 표 3의 수치는 보지 못했다.)
+> 원문 대조: 2026-12-25, PDF 본문과 대조함. 고친 곳 0건. 표 3 수치와 그림 2·4·5·8은 PDF에서 확인했다(그림 3·6·7은 캡션과 본문만). 게재일은 PDF에 접수일·수리일만 있어 확인하지 못함.
 
 - 저자: Kazuki Nakajima, Kazuyuki Shudo
-- 발표: Scientific Reports 11, 2815 (2021-02-10 게재)
+- 발표: Scientific Reports 11, 2815 (2021-02-10 게재 (원문에서 확인하지 못함))
 - 링크: https://doi.org/10.1038/s41598-021-82367-1 (CC BY 4.0)
 
 ## 요약

@@ -73,18 +73,22 @@ Per lab:
 - **Toriumi.** No official lab publication list was found, so candidates were taken only from arXiv listings for 2021–2026. Journal and domestic-conference papers that are not on arXiv were never considered. The WI-IAT 2026 proceedings entry and DOI for the first paper were not confirmed. The second paper is a preprint with no confirmed peer-reviewed venue. Neither paper gives a code or data URL.
 - **Shudo.** The year of the move from Tokyo Institute of Technology to Kyoto University was not found; both papers read list Tokyo Institute of Technology. The Dropbox material that the papers point to responds, but its contents were not opened. For the ICDE paper, the claim that baselines and evaluation code are missing from the GitHub repository is inferred from file names.
 - **Onizuka.** No international paper on GraphRAG with Prof. Onizuka as an author was found. For GNN-to-MLP distillation only a two-to-three-page student abstract was found. Whether the pre-generated graphs are still downloadable, and how the code handles seeds and best parameters, was not checked.
-- **Yanagisawa.** Equations 7–9 of the PLOS ONE paper could not be recovered exactly from the extracted text. Some equations in the Frontiers 2021 note were restored by hand and need to be compared with the original PDF. The contents of the OSF repository cited by the 2025 paper were not seen.
+- **Yanagisawa.** Equations 7–9 of the PLOS ONE paper were confirmed from the typeset PDF on 2026-12-25, but their derivation from Equation 6 was not re-derived. The equation objects in the supplementary `sup_math_deriv.docx` could not be read. The contents of the OSF repository cited by the 2025 paper were not seen.
 - **Nagata.** Table and figure values of the protective-film paper (path coefficients, factor loadings) could not be extracted. No DOI was found for the IW-FCV paper. Only the first part of the lab's long publication list was read.
 
 ## Two sessions wrote to this folder at the same time
 
 During the first run a second Claude session was given the same task in this folder, and the two overwrote each other's files under `labs/`. The other session stopped writing once this was noticed. What that left behind:
 
-- **Toriumi.** `papers.md` and two notes come from this session. Two further notes on different papers (`lavi-localized-attack.md`, `ragebait-japanese-x.md`) come from the other session. They are committed and listed at the end of `papers.md`, but this session did not check them against the papers.
+- **Toriumi.** `papers.md` and two notes come from this session. Two further notes on different papers (`lavi-localized-attack.md`, `ragebait-japanese-x.md`) come from the other session. They are committed and listed at the end of `papers.md`.
 - **Shudo.** `notes/clustering-missing-nodes.md` is the other session's note; this session's note on the same paper was deleted by the other session before it was committed. `repro/PLAN.md` is this session's plan with edits from the other session.
 - **Onizuka.** Both sessions read the same two papers. This session's notes are committed. The other session's two notes on the same papers (`beyond-realworld-benchmarks.md`, `lcc-heterophily.md`) were never committed and were later deleted by the session that wrote them, so each paper has one note.
 - **Yanagisawa.** `papers.md`, two notes, and `repro/PLAN.md` come from the other session. The 2025 note comes from this session, so there are three notes.
 - **Nagata.** `papers.md`, the suit-pattern note, and most of `repro/PLAN.md` come from the other session. The protective-film note comes from this session; the other session's note on that paper was overwritten.
+
+## Notes checked against the papers (2026-12-25)
+
+The six notes written by the other session were compared with the paper PDFs after the first run: Shudo `clustering-missing-nodes.md` (0 corrections), Yanagisawa `yanagisawa2021-free-energy-emotion-potential.md` (3) and `ueda2021-habituation-novelty.md` (3, plus 3 in `repro/PLAN.md`), Nagata `tsumura2023-suit-multiscale-cnn.md` (3), Toriumi `lavi-localized-attack.md` (0) and `ragebait-japanese-x.md` (2). Each note records this in a `원문 대조` line under its header, and nine cells of `COMPARISON.md` were corrected. Figures were checked from rendered page images only where a note says so. Still unconfirmed: the GitHub repository name and licence in the LAVI note, and the publication date in the Shudo note.
 
 ## Review order
 
